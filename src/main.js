@@ -36,6 +36,9 @@ log.info('Starting LinkedIn Job Scraper with config:', {
     maxResults
 });
 
+// Helper function to replace deprecated page.waitForTimeout
+const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
 // Build LinkedIn Jobs URL
 function buildLinkedInUrl() {
     const baseUrl = 'https://www.linkedin.com/jobs/search/';
@@ -169,8 +172,8 @@ const crawler = new PuppeteerCrawler({
 async function handleListPage(page, request) {
     log.info(`Processing list page: ${request.url}`);
 
-    // Wait for jobs to load
-    await page.waitForTimeout(randomDelay(2000, 4000));
+    // Wait for jobs to load (using delay instead of waitForTimeout)
+    await delay(randomDelay(2000, 4000));
 
     // Try to find job cards
     try {
@@ -187,7 +190,7 @@ async function handleListPage(page, request) {
 
     // Scroll to load more jobs
     await autoScroll(page);
-    await page.waitForTimeout(randomDelay(1000, 2000));
+    await delay(randomDelay(1000, 2000));
 
     // Extract jobs from the page
     const jobs = await page.evaluate(() => {
@@ -282,7 +285,7 @@ async function handleListPage(page, request) {
             const moreButton = await page.$('button.infinite-scroller__show-more-button, button[aria-label="See more jobs"]');
             if (moreButton) {
                 await moreButton.click();
-                await page.waitForTimeout(randomDelay(2000, 3000));
+                await delay(randomDelay(2000, 3000));
 
                 // Re-extract after loading more
                 const moreJobs = await page.evaluate(() => {
@@ -305,7 +308,7 @@ async function handleListPage(page, request) {
 async function handleDetailPage(page, request) {
     log.info(`Processing detail page: ${request.url}`);
 
-    await page.waitForTimeout(randomDelay(1000, 2000));
+    await delay(randomDelay(1000, 2000));
 
     const jobDetails = await page.evaluate(() => {
         const title = document.querySelector('.top-card-layout__title, h1')?.textContent?.trim() || '';
