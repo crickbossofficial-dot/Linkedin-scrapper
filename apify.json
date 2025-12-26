@@ -1,0 +1,6 @@
+{
+    "name": "linkedin-job-scraper",
+    "version": "1.0.0",
+    "title": "LinkedIn Job Scraper (via Google)",
+    "description": "Scrapes LinkedIn job listings using Google's search index to bypass restrictions"
+}

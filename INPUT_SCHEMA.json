@@ -1,0 +1,110 @@
+{
+    "title": "LinkedIn Job Scraper (via Google)",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keyword": {
+            "title": "Search Keyword",
+            "type": "string",
+            "description": "Job title or keyword to search (e.g., 'software engineer', 'data scientist')",
+            "default": "software engineer",
+            "editor": "textfield"
+        },
+        "location": {
+            "title": "Location",
+            "type": "string",
+            "description": "Job location (e.g., 'New York', 'Remote', 'India')",
+            "default": "",
+            "editor": "textfield"
+        },
+        "datePosted": {
+            "title": "Date Posted",
+            "type": "string",
+            "description": "Filter by posting date",
+            "default": "week",
+            "enum": [
+                "any",
+                "day",
+                "week",
+                "month"
+            ],
+            "enumTitles": [
+                "Any time",
+                "Past 24 hours",
+                "Past week",
+                "Past month"
+            ]
+        },
+        "jobType": {
+            "title": "Job Type",
+            "type": "string",
+            "description": "Type of employment",
+            "default": "any",
+            "enum": [
+                "any",
+                "full-time",
+                "part-time",
+                "contract",
+                "internship"
+            ],
+            "enumTitles": [
+                "Any",
+                "Full-time",
+                "Part-time",
+                "Contract",
+                "Internship"
+            ]
+        },
+        "experienceLevel": {
+            "title": "Experience Level",
+            "type": "string",
+            "description": "Required experience level",
+            "default": "any",
+            "enum": [
+                "any",
+                "entry",
+                "associate",
+                "mid-senior",
+                "director",
+                "executive"
+            ],
+            "enumTitles": [
+                "Any",
+                "Entry level",
+                "Associate",
+                "Mid-Senior level",
+                "Director",
+                "Executive"
+            ]
+        },
+        "remote": {
+            "title": "Remote Only",
+            "type": "boolean",
+            "description": "Show only remote jobs",
+            "default": false
+        },
+        "maxResults": {
+            "title": "Maximum Results",
+            "type": "integer",
+            "description": "Maximum number of jobs to scrape",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "proxyConfig": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings for avoiding blocks",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": [
+                    "RESIDENTIAL"
+                ]
+            },
+            "editor": "json"
+        }
+    },
+    "required": [
+        "keyword"
+    ]
+}
